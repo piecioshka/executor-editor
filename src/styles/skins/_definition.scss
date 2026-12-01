@@ -1,4 +1,14 @@
-@mixin SKIN_DEFINITION {
+// The skin colors and fonts are passed in explicitly: with `@use` a mixin no
+// longer sees the global variables of the stylesheet that includes it.
+@mixin SKIN_DEFINITION(
+    $font-body,
+    $font-toolbar,
+    $color-lightest,
+    $color-lighter,
+    $color,
+    $color-dark,
+    $color-super-darker
+) {
     $border-size: 3px;
 
     border: $border-size solid $color-dark;

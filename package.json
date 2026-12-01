@@ -10,7 +10,7 @@
         "url": "https://piecioshka.pl/"
     },
     "engines": {
-        "node": ">=24"
+        "node": ">=18"
     },
     "scripts": {
         "clear": "rm -rf dist/",
@@ -53,8 +53,6 @@
     },
     "files": [
         "dist",
-        "src",
-        "package.json",
         "README.md",
         "LICENSE",
         "!**/*.spec.*"

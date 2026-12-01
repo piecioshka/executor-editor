@@ -149,14 +149,20 @@ export class Manager extends SuperEventEmitter {
     }
 
     runCode(): void {
-        this.resultsWindow.catchConsole();
         const code = this.editor.getCode();
+
+        // Capture the console only while the code runs synchronously. Logs
+        // emitted later (timers, promises) go to the regular console instead
+        // of the buffer of whichever editor ran last.
+        const restoreConsole = this.resultsWindow.catchConsole();
 
         try {
             // eslint-disable-next-line no-eval
             eval(code);
         } catch (err) {
             console.error(err);
+        } finally {
+            restoreConsole();
         }
 
         this.resultsWindow.print();

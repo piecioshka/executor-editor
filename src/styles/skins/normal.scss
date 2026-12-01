@@ -1,3 +1,5 @@
+@use "definition";
+
 $font-body: "Menlo", Monaco, Consolas, "Courier New", monospace;
 $font-toolbar: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
@@ -11,8 +13,14 @@ $color-darkest: #997B2E;
 $color-super-dark: #735C22;
 $color-super-darker: #4D3E17;
 
-@import './_definition.scss';
-
 .executor.skin-normal {
-    @include SKIN_DEFINITION();
+    @include definition.SKIN_DEFINITION(
+        $font-body: $font-body,
+        $font-toolbar: $font-toolbar,
+        $color-lightest: $color-lightest,
+        $color-lighter: $color-lighter,
+        $color: $color,
+        $color-dark: $color-dark,
+        $color-super-darker: $color-super-darker
+    );
 }

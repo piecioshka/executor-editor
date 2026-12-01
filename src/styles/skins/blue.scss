@@ -1,3 +1,5 @@
+@use "definition";
+
 $font-body: "Open Sans", sans-serif;
 $font-toolbar: "Consolas", monospace;
 
@@ -11,8 +13,14 @@ $color-darkest: #436e98;
 $color-super-dark: #325272;
 $color-super-darker: #22374c;
 
-@import './_definition.scss';
-
 .executor.skin-blue {
-    @include SKIN_DEFINITION();
+    @include definition.SKIN_DEFINITION(
+        $font-body: $font-body,
+        $font-toolbar: $font-toolbar,
+        $color-lightest: $color-lightest,
+        $color-lighter: $color-lighter,
+        $color: $color,
+        $color-dark: $color-dark,
+        $color-super-darker: $color-super-darker
+    );
 }

@@ -53,13 +53,26 @@ npm install executor-editor
 2. Add on the bottom of page, example before `</body>`
 
     ```html
-    <link href="/path/to/executor-editor/dist/executor-editor.css"/>
-    <link href="/path/to/executor-editor/dist/skins/blue-skin.css"/>
-    <link href="/path/to/executor-editor/dist/skins/normal-skin.css"/>
+    <link rel="stylesheet" href="/path/to/executor-editor/dist/executor-editor.css"/>
+    <link rel="stylesheet" href="/path/to/executor-editor/dist/skins/normal-skin.css"/>
 
     <script src="/path/to/executor-editor/dist/executor-editor.js"></script>
     <script>ExecutorEditor.setup();</script>
     ```
+
+    One skin is enough: load only the skins you use in `data-skin`. The
+    default skin is `normal` (`dist/skins/normal-skin.css`); for
+    `data-skin="blue"` load `dist/skins/blue-skin.css`. Each skin only styles
+    editors with its own `data-skin`, so loading both is safe when the page
+    mixes them.
+
+### Console output
+
+The result panel shows what the code logs with `console.log`, `console.info`,
+`console.warn` and `console.error` while it runs synchronously, plus any
+thrown error. The console is captured only for that moment and restored right
+after, so logs from asynchronous code (`setTimeout`, promises, `await`) and
+logs from the rest of the page go to the regular browser console (DevTools).
 
 ## API
 
@@ -127,22 +140,9 @@ All settings you can pass by HTML attributes.
     </pre>
     ```
 
-## Testing
+## Contributing
 
-End-to-end tests run in a real browser with [Playwright](https://playwright.dev/).
-
-```bash
-npm run build
-npx playwright install chromium
-npm run e2e
-```
-
-`npm run e2e` builds the bundle, serves it and drives `e2e/fixtures/index.html`
-in a headless browser. The tests cover initialization, the `data-*` options,
-the toolbar interactions and code execution.
-
-The sources are written in TypeScript. Run `npm run typecheck` to type-check
-without emitting and `npm run build` to bundle with `ts-loader`.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the development setup, build and tests.
 
 ## Purpose
 

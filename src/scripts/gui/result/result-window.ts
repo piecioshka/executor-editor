@@ -58,12 +58,26 @@ export class ResultWindow {
         this.$el.appendChild(this.resultConsole.$el);
     }
 
-    catchConsole(): void {
+    /**
+     * Redirect `console.log/info/warn/error` into this window's buffer.
+     * Returns a function that puts the original methods back. Callers must
+     * invoke it (ideally in `finally`), otherwise every later log on the page
+     * would land in this window.
+     */
+    catchConsole(): () => void {
+        const originals = CONSOLE_METHODS.map((name) => window.console[name]);
+
         CONSOLE_METHODS.forEach((name) => {
             window.console[name] = (...args: unknown[]): void => {
                 this.buffer.add(args);
             };
         });
+
+        return (): void => {
+            CONSOLE_METHODS.forEach((name, index) => {
+                window.console[name] = originals[index];
+            });
+        };
     }
 
     static parseSingle(item: unknown): ParsedRecord {

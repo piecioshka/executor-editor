@@ -1,15 +1,17 @@
-@import "core/executor";
-@import "core/editor";
-@import "core/toolbar";
-@import "core/result";
+@use "sass:meta";
+
+@use "core/executor";
+@use "core/editor";
+@use "core/toolbar";
+@use "core/result";
 
 // Build colors with
 // https://javisperez.github.io/tailwindcolorshades/
 
 .skin-normal {
-    @import "skins/normal";
+    @include meta.load-css("skins/normal");
 }
 
 .skin-blue {
-    @import "skins/blue";
+    @include meta.load-css("skins/blue");
 }

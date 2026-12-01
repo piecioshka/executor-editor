@@ -107,12 +107,15 @@ boom();
 
         <h2>Asynchronous output (setTimeout)</h2>
 
+        <p>Only synchronous logs are shown in the result panel. Logs from timers and promises go to the browser console (DevTools).</p>
+
         <div class="executor-editor-demo">
 
 <pre class="executor-editor" data-skin="blue" data-autoevaluate="true">
 console.log('before timeout');
 
 setTimeout(() =&gt; {
+    // Printed in the browser console (DevTools), not in the result panel.
     console.log('after 500ms');
 }, 500);
 </pre>
