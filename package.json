@@ -25,7 +25,8 @@
         "dev": "npm run build",
         "lint": "eslint .",
         "typecheck": "tsc --noEmit",
-        "e2e": "playwright test"
+        "e2e": "playwright test",
+        "prepack": "npm run build"
     },
     "devDependencies": {
         "@playwright/test": "^1.61.0",
