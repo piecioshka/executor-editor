@@ -6,7 +6,8 @@ import { loadIntegrations } from './scripts/integrations';
 
 const ExecutorEditor = {
     VERSION: pkg.version,
-    AUTHOR: pkg.author,
+    // Without the e-mail address, so it is not shipped in the bundle.
+    AUTHOR: { name: pkg.author.name, url: pkg.author.url },
     LICENSE: pkg.license,
 
     setup: (): void => {
